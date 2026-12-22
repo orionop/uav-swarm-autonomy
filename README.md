@@ -4,14 +4,16 @@
   <sub>Gesture control: the swarm flown from arm pose</sub>
 </p>
 
-<h3 align="center">UAV Swarm Autonomy</h3>
+<h1 align="center">UAV Swarm Autonomy</h1>
 
 <p align="center">
   Leader–follower formation and gesture control on Crazyflie 2.1 quadrotors
 </p>
 
+<h3 align="center">Anurag Shetye<sup>1</sup>, &nbsp;Vishwesh Vyawahare<sup>1</sup></h3>
+
 <p align="center">
-  <sub>Anurag Shetye · Vishwesh Vyawahare<br>Ramrao Adik Institute of Technology</sub>
+  <sup>1</sup>Ramrao Adik Institute of Technology
 </p>
 
 <p align="center">
