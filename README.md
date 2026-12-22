@@ -1,19 +1,38 @@
-# UAV Swarm Autonomy
+<p align="center">
+  <img src="assets/swarm.gif" width="100%" alt="Crazyflie quadrotors flying around a person who raises both arms">
+  <br>
+  <sub>Gesture control: the swarm flown from arm pose</sub>
+</p>
 
-**Anurag Shetye**
-Robotics and Drones Laboratory, Ramrao Adik Institute of Technology, advised by Dr. Vishwesh Vyawahare
+<h3 align="center">UAV Swarm Autonomy</h3>
 
-[Project page](https://anuragshetye.com/research/crazyflie-swarm)
+<p align="center">
+  Leader–follower formation and gesture control on Crazyflie 2.1 quadrotors
+</p>
+
+<p align="center">
+  <sub>Anurag Shetye · Vishwesh Vyawahare<br>Ramrao Adik Institute of Technology</sub>
+</p>
+
+<p align="center">
+  <a href="https://anuragshetye.com/research/crazyflie-swarm">Project page</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#running">Running</a> &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
 
 Coordinating several small drones requires each one to hold itself steady, know where it is, and respond to the
-others. The project, developed in the laboratory, implements and flight-tests established methods for all three on
-Crazyflie 2.1 quadrotors with Lighthouse positioning. This repository holds the leader–follower system.
+others. This project implements and flight-tests established methods for all three on Crazyflie 2.1 quadrotors with
+Lighthouse positioning. A variant drives the swarm from human pose keypoints detected with MoveNet, shown above.
+
+This repository holds the leader–follower code: an operator commands one drone, and the others keep formation
+around it.
 
 ## Method
 
 ```
 operator ─► HTTP ─► leader.py ─┬─► leader drone
-                               └─► WebSocket ─► follower.py (one per drone) ─► offset ─► follower drone
+                               └─► WebSocket ─► follower.py ─► follower drone
 ```
 
 1. **Leader.** `leader.py` flies the leader drone and runs a FastAPI server. The operator sends it takeoff, position
@@ -89,6 +108,6 @@ curl -X POST http://localhost:8000/land
 curl -X POST http://localhost:8000/shutdown
 ```
 
-## Licence
+## License
 
-The code is released under the [MIT Licence](LICENSE).
+MIT, see `LICENSE`.
